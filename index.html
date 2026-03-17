@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curriculum Across Eras: A Strategic Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ──────────────────────────────────────────────────────────── */
+  :root {
+    --purple:     #4F2683;
+    --purple-dk:  #201436;
+    --orchid:     #8F55E0;
+    --orchid-lt:  #c9aaff;
+    --grey:       #818284;
+    --grey-lt:    #f0eef5;
+    --grey-mid:   #d6cfe8;
+    --cream:      #faf8f5;
+    --ink:        #1a1520;
+    --tiger:      #F0A757;
+    --sky:        #7DEAFB;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Source Serif 4', Georgia, serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--purple-dk);
+    color: var(--cream);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ───────────────────────────────────────────────────────────── */
+  .site-header {
+    background: var(--purple-dk);
+    border-bottom: 1px solid rgba(143,85,224,0.3);
+    padding: 2.5rem 3rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .header-title em {
+    color: var(--orchid-lt);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .header-meta {
+    margin-left: auto;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--grey);
+    line-height: 1.8;
+    flex-shrink: 0;
+  }
+
+  /* ── INTRO BAND ───────────────────────────────────────────────────────── */
+  .intro-band {
+    background: linear-gradient(135deg, #2e1a4f 0%, #1a0d33 60%, var(--purple-dk) 100%);
+    padding: 2.5rem 3rem;
+    border-bottom: 1px solid rgba(143,85,224,0.2);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .intro-card {
+    border-left: 2px solid var(--orchid);
+    padding-left: 1rem;
+  }
+
+  .intro-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .intro-card-text {
+    font-size: 0.88rem;
+    color: var(--grey-mid);
+    line-height: 1.6;
+  }
+
+  /* ── HOW TO READ ──────────────────────────────────────────────────────── */
+  .how-to-read {
+    background: rgba(79,38,131,0.15);
+    border: 1px solid rgba(143,85,224,0.25);
+    margin: 1.5rem 3rem;
+    border-radius: 6px;
+    padding: 1.2rem 1.6rem;
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .htr-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .htr-items {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .htr-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--grey-mid);
+  }
+
+  .htr-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── TIMELINE SPINE ───────────────────────────────────────────────────── */
+  .timeline-wrapper {
+    padding: 0 3rem 3rem;
+    position: relative;
+  }
+
+  .spine {
+    position: absolute;
+    left: 3rem;
+    right: 3rem;
+    top: 28px;
+    height: 2px;
+    background: linear-gradient(90deg,
+      var(--purple) 0%,
+      var(--orchid) 40%,
+      var(--orchid-lt) 70%,
+      var(--sky) 100%);
+    border-radius: 2px;
+  }
+
+  .eras-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    position: relative;
+    padding-top: 0;
+  }
+
+  /* ── ERA CARD ─────────────────────────────────────────────────────────── */
+  .era-card {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    position: relative;
+  }
+
+  .era-node {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--orchid);
+    background: var(--purple-dk);
+    margin: 19px auto 0;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .era-card.active .era-node,
+  .era-card:hover .era-node {
+    background: var(--orchid);
+    transform: scale(1.3);
+  }
+
+  .era-card.active .era-node {
+    background: white;
+    border-color: white;
+    box-shadow: 0 0 0 4px rgba(143,85,224,0.4);
+  }
+
+  .era-date-band {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--orchid-lt);
+    padding: 0.6rem 0.4rem 0.3rem;
+    text-align: center;
+  }
+
+  .era-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--grey-mid);
+    padding: 0 0.4rem;
+    text-align: center;
+    line-height: 1.3;
+    transition: color 0.2s;
+    min-height: 2.6rem;
+  }
+
+  .era-card:hover .era-label,
+  .era-card.active .era-label {
+    color: #fff;
+  }
+
+  .era-tag {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.3rem 0.5rem;
+    margin: 0.4rem auto 0;
+    display: block;
+    width: fit-content;
+    border-radius: 20px;
+  }
+
+  /* ── ERA DETAIL PANEL ─────────────────────────────────────────────────── */
+  .detail-panel {
+    display: none;
+    background: linear-gradient(135deg, #2a1649 0%, #1e1038 100%);
+    border: 1px solid rgba(143,85,224,0.3);
+    border-radius: 8px;
+    margin-top: 1.5rem;
+    overflow: hidden;
+    animation: panelIn 0.3s ease;
+  }
+
+  .detail-panel.visible { display: block; }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-header {
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 1px solid rgba(143,85,224,0.2);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .panel-era-num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(143,85,224,0.2);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    align-self: center;
+  }
+
+  .panel-title-block {}
+
+  .panel-era-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .panel-era-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .panel-era-subtitle {
+    font-style: italic;
+    color: var(--orchid-lt);
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 0.2rem;
+  }
+
+  .panel-badge {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-top: 0.3rem;
+    display: inline-block;
+  }
+
+  .panel-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .panel-col {
+    padding: 1.8rem 2rem;
+    border-right: 1px solid rgba(143,85,224,0.15);
+  }
+
+  .panel-col:last-child { border-right: none; }
+
+  .panel-col-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .panel-col-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(143,85,224,0.25);
+  }
+
+  .panel-col h4 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .panel-col p {
+    font-size: 0.83rem;
+    color: var(--grey-mid);
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+  }
+
+  .panel-col p:last-child { margin-bottom: 0; }
+
+  .theorist-pill {
+    display: inline-block;
+    background: rgba(79,38,131,0.5);
+    border: 1px solid rgba(143,85,224,0.4);
+    border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--orchid-lt);
+    margin: 0.2rem 0.2rem 0.2rem 0;
+    font-weight: 500;
+  }
+
+  .event-item {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--grey-mid);
+    line-height: 1.5;
+  }
+
+  .event-bullet {
+    color: var(--tiger);
+    font-size: 0.6rem;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .strategic-insight {
+    background: rgba(240,167,87,0.08);
+    border-left: 3px solid var(--tiger);
+    padding: 1rem 1.5rem;
+    margin: 0 2rem 1.5rem;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .strategic-insight-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--tiger);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .strategic-insight p {
+    font-size: 0.84rem;
+    color: #e8d8b8;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .profession-row {
+    padding: 1rem 2rem 1.5rem;
+    border-top: 1px solid rgba(143,85,224,0.15);
+  }
+
+  .profession-row-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .profession-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+
+  .profession-item {
+    background: rgba(79,38,131,0.2);
+    border: 1px solid rgba(143,85,224,0.2);
+    border-radius: 5px;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .profession-item-name {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--orchid-lt);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .profession-item-text {
+    font-size: 0.75rem;
+    color: var(--grey-mid);
+    line-height: 1.5;
+  }
+
+  /* ── TENSIONS FOOTER ──────────────────────────────────────────────────── */
+  .tensions-section {
+    padding: 2rem 3rem 2.5rem;
+    border-top: 1px solid rgba(143,85,224,0.2);
+    background: rgba(32,20,54,0.6);
+  }
+
+  .tensions-heading {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .tensions-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+  }
+
+  .tension-item {
+    background: rgba(79,38,131,0.15);
+    border: 1px solid rgba(143,85,224,0.2);
+    border-radius: 5px;
+    padding: 0.8rem 1rem;
+  }
+
+  .tension-vs {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--orchid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .tension-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #e0d0f8;
+    line-height: 1.3;
+    font-family: var(--font-display);
+  }
+
+  .tension-desc {
+    font-size: 0.72rem;
+    color: var(--grey);
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  /* ── CLOSE BTN ─────────────────────────────────────────────────────────── */
+  .close-btn {
+    background: rgba(79,38,131,0.3);
+    border: 1px solid rgba(143,85,224,0.3);
+    border-radius: 4px;
+    color: var(--grey-mid);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.8rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 0.5rem;
+  }
+
+  .close-btn:hover {
+    background: rgba(79,38,131,0.6);
+    color: #fff;
+  }
+
+  /* ── DIFFUSION BAND ───────────────────────────────────────────────────── */
+  .diffusion-band {
+    padding: 0.8rem 2rem 1rem;
+    border-top: 1px solid rgba(143,85,224,0.15);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .diff-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--orchid);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .diff-country {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .diff-anchor   { background: rgba(143,85,224,0.4); color: var(--orchid-lt); border: 1px solid var(--orchid); }
+  .diff-early    { background: rgba(143,85,224,0.2); color: var(--grey-mid);  border: 1px solid rgba(143,85,224,0.4); }
+  .diff-mid      { background: rgba(32,20,54,0.6);   color: var(--grey);      border: 1px solid rgba(143,85,224,0.2); }
+  .diff-renewed  { background: rgba(125,234,251,0.1);color: var(--sky);       border: 1px solid rgba(125,234,251,0.4); }
+
+  .diff-legend {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .diff-leg-item {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: var(--grey);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .diff-leg-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  /* ── SCROLLBAR ────────────────────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--purple-dk); }
+  ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .intro-band { grid-template-columns: 1fr; padding: 1.5rem; }
+    .site-header { padding: 1.5rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .header-meta { margin-left: 0; text-align: left; }
+    .timeline-wrapper { padding: 0 1rem 2rem; }
+    .how-to-read { margin: 1rem; }
+    .spine { left: 1rem; right: 1rem; }
+    .eras-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .era-node { margin: 0.5rem 0; }
+    .panel-body { grid-template-columns: 1fr; }
+    .panel-col { border-right: none; border-bottom: 1px solid rgba(143,85,224,0.15); }
+    .profession-grid { grid-template-columns: 1fr 1fr; }
+    .tensions-grid { grid-template-columns: 1fr 1fr; }
+    .panel-header { grid-template-columns: auto 1fr; }
+    .panel-era-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div>
+    <p class="header-eyebrow">EdD in Curriculum and Pedagogy — Western University</p>
+    <h1 class="header-title">Curriculum Across Eras<br><em>A Strategic Storyboard, 1900–Present</em></h1>
+  </div>
+  <div class="header-meta">
+    English-speaking systems<br>
+    UK · Ireland · US · Canada · Australia · NZ<br>
+    Click any era to explore
+  </div>
+</header>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+  <div class="intro-card">
+    <p class="intro-card-label">How to read this storyboard</p>
+    <p class="intro-card-text">Curriculum does not move in straight lines. It moves through overlapping waves shaped by intellectual traditions, administrative technologies, and historical shocks. Layers accumulate — they rarely replace one another entirely.</p>
+  </div>
+  <div class="intro-card">
+    <p class="intro-card-label">What changes across eras</p>
+    <p class="intro-card-text">What changes most over time is <em>what curriculum is for</em> and <em>how it is controlled</em>. The same debates — experience vs efficiency, knowledge vs competencies, autonomy vs accountability — resurface in every era in new forms.</p>
+  </div>
+  <div class="intro-card">
+    <p class="intro-card-label">Relevance to your practice</p>
+    <p class="intro-card-text">Your professional context sits somewhere on this map. When curriculum debates feel familiar, it is because they are. Understanding the historical structure of these tensions is a precondition for leading change within them.</p>
+  </div>
+</div>
+
+<!-- HOW TO READ KEY -->
+<div class="how-to-read">
+  <span class="htr-label">Legend</span>
+  <div class="htr-items">
+    <span class="htr-item"><span class="htr-dot" style="background:var(--orchid);"></span>Anchor country (where it emerged first)</span>
+    <span class="htr-item"><span class="htr-dot" style="background:rgba(143,85,224,0.4);border:1px solid var(--orchid);"></span>Early adopter</span>
+    <span class="htr-item"><span class="htr-dot" style="background:rgba(32,20,54,0.8);border:1px solid rgba(143,85,224,0.4);"></span>Mid-wave uptake</span>
+    <span class="htr-item"><span class="htr-dot" style="background:rgba(125,234,251,0.2);border:1px solid rgba(125,234,251,0.5);"></span>Renewed engagement</span>
+    <span class="htr-item"><span class="htr-dot" style="background:var(--tiger);"></span>Strategic insight</span>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-wrapper">
+  <div class="spine"></div>
+
+  <div class="eras-row" id="erasRow">
+
+    <!-- ERA 1 -->
+    <button class="era-card" data-era="1" onclick="toggleEra(1)">
+      <div class="era-node"></div>
+      <div class="era-date-band">1900 – 1939</div>
+      <div class="era-label">Experience &amp; Social Engineering</div>
+      <span class="era-tag" style="background:rgba(79,38,131,0.4);color:var(--orchid-lt);border:1px solid rgba(143,85,224,0.4);">Progressive Era</span>
+    </button>
+
+    <!-- ERA 2 -->
+    <button class="era-card" data-era="2" onclick="toggleEra(2)">
+      <div class="era-node"></div>
+      <div class="era-date-band">1940 – 1965</div>
+      <div class="era-label">Objectives, Planning &amp; Reconstruction</div>
+      <span class="era-tag" style="background:rgba(32,84,84,0.5);color:#7DEAFB;border:1px solid rgba(125,234,251,0.3);">The Tyler Turn</span>
+    </button>
+
+    <!-- ERA 3 -->
+    <button class="era-card" data-era="3" onclick="toggleEra(3)">
+      <div class="era-node"></div>
+      <div class="era-date-band">1966 – 1979</div>
+      <div class="era-label">Knowledge, Inquiry &amp; Disciplinary Reform</div>
+      <span class="era-tag" style="background:rgba(60,40,100,0.5);color:var(--orchid-lt);border:1px solid rgba(143,85,224,0.3);">New Curricula</span>
+    </button>
+
+    <!-- ERA 4 -->
+    <button class="era-card" data-era="4" onclick="toggleEra(4)">
+      <div class="era-node"></div>
+      <div class="era-date-band">1980 – 1999</div>
+      <div class="era-label">Standards, Accountability &amp; Central Control</div>
+      <span class="era-tag" style="background:rgba(100,30,30,0.5);color:#ffaaaa;border:1px solid rgba(200,100,100,0.3);">The Great Turn</span>
+    </button>
+
+    <!-- ERA 5 -->
+    <button class="era-card" data-era="5" onclick="toggleEra(5)">
+      <div class="era-node"></div>
+      <div class="era-date-band">2000 – 2009</div>
+      <div class="era-label">Outcomes, Competencies &amp; Global Comparison</div>
+      <span class="era-tag" style="background:rgba(50,70,50,0.5);color:#b9f876;border:1px solid rgba(185,248,118,0.3);">Knowledge Economy</span>
+    </button>
+
+    <!-- ERA 6 -->
+    <button class="era-card" data-era="6" onclick="toggleEra(6)">
+      <div class="era-node"></div>
+      <div class="era-date-band">2010 – 2019</div>
+      <div class="era-label">National Coherence, Equity &amp; Digital Turn</div>
+      <span class="era-tag" style="background:rgba(50,50,90,0.5);color:var(--orchid-lt);border:1px solid rgba(143,85,224,0.3);">Equity Pivot</span>
+    </button>
+
+    <!-- ERA 7 -->
+    <button class="era-card" data-era="7" onclick="toggleEra(7)">
+      <div class="era-node"></div>
+      <div class="era-date-band">2020 – Present</div>
+      <div class="era-label">Wellbeing, Equity, Data &amp; AI Governance</div>
+      <span class="era-tag" style="background:rgba(240,167,87,0.2);color:var(--tiger);border:1px solid rgba(240,167,87,0.4);">Adaptive Infrastructure</span>
+    </button>
+
+  </div><!-- .eras-row -->
+
+  <!-- DETAIL PANEL (single, repositioned by JS) -->
+  <div class="detail-panel" id="detailPanel"></div>
+
+</div><!-- .timeline-wrapper -->
+
+<!-- ENDURING TENSIONS -->
+<div class="tensions-section">
+  <p class="tensions-heading">Enduring tensions — present in every era, never fully resolved</p>
+  <div class="tensions-grid">
+    <div class="tension-item">
+      <p class="tension-vs">Tension 1</p>
+      <p class="tension-label">Experience vs Efficiency</p>
+      <p class="tension-desc">Should curriculum centre growth and inquiry, or produce measurable, standardized outcomes?</p>
+    </div>
+    <div class="tension-item">
+      <p class="tension-vs">Tension 2</p>
+      <p class="tension-label">Knowledge vs Competencies</p>
+      <p class="tension-desc">Should curriculum transmit disciplinary content, or develop transferable capabilities for an uncertain future?</p>
+    </div>
+    <div class="tension-item">
+      <p class="tension-vs">Tension 3</p>
+      <p class="tension-label">Equity vs Standardization</p>
+      <p class="tension-desc">Does standardization ensure fairness, or does it normalize dominant knowledge and exclude others?</p>
+    </div>
+    <div class="tension-item">
+      <p class="tension-vs">Tension 4</p>
+      <p class="tension-label">Central Control vs Professional Autonomy</p>
+      <p class="tension-desc">Who has legitimate authority over curriculum — the state, the profession, or the community?</p>
+    </div>
+    <div class="tension-item">
+      <p class="tension-vs">Tension 5</p>
+      <p class="tension-label">Broad Aims vs Measurable Outcomes</p>
+      <p class="tension-desc">Can curriculum hold formation, citizenship, and wellbeing alongside what is testable and reportable?</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const ERAS = {
+  1: {
+    date: "1900–1939",
+    num: "01",
+    title: "Experience & Social Engineering",
+    subtitle: "Two competing curriculum imaginaries that never fully disappear",
+    badge: "Progressive Era",
+    badgeStyle: "background:rgba(79,38,131,0.5);color:var(--orchid-lt);border:1px solid rgba(143,85,224,0.5);",
+    logic: {
+      label: "Curriculum Logic",
+      content: `<h4>Two streams in permanent tension</h4>
+      <p><strong style="color:#e0d0f8">Stream A — Curriculum as lived experience:</strong> Grounded in John Dewey's conviction that genuine learning arises from purposeful, reflective engagement with real problems. Curriculum should cultivate democratic judgment, not produce compliant workers.</p>
+      <p><strong style="color:#e0d0f8">Stream B — Curriculum as social engineering:</strong> Grounded in Frederick Taylor's industrial efficiency logic. Bobbitt and Charters translated scientific management into curriculum: identify desired social functions, break them into tasks, build curriculum around those tasks. This stream aligns naturally with bureaucratic administration and travels faster than Stream A.</p>
+      <p>Both streams coexist. Every subsequent reform re-negotiates this fault line.</p>`
+    },
+    theorists: {
+      label: "Signature Theorists",
+      content: `<h4>Stream A: Experience</h4>
+      <span class="theorist-pill">John Dewey</span>
+      <p>Dewey's <em>Democracy and Education</em> (1916) and <em>Experience and Education</em> (1938) establish curriculum as an instrument of democratic formation. Learning emerges from genuine problems situated in community life. Relevant across professions: medical education, legal clinic pedagogy, and corporate experiential learning all trace intellectual lineage here.</p>
+      <h4 style="margin-top:0.8rem">Stream B: Efficiency</h4>
+      <span class="theorist-pill">Franklin Bobbitt</span>
+      <span class="theorist-pill">W. W. Charters</span>
+      <p>Bobbitt's <em>The Curriculum</em> (1918) applies activity analysis to education: survey what competent adults do, define objectives, build curriculum accordingly. This logic underlies competency-based frameworks still used in health, law, and professional accreditation today.</p>`
+    },
+    events: {
+      label: "Key Drivers & Diffusion",
+      content: `<div class="event-item"><span class="event-bullet">◆</span><span>Industrialization and urbanization create mass schooling systems that need to sort, credential, and prepare millions of students efficiently</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Expansion of compulsory schooling across all anglophone systems raises stakes for curriculum decisions</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Progressive social reform movements (settlement houses, public health, labour rights) create intellectual community around democratic education</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Post-WWI reconstruction intensifies debate about what schools are for — social healing or economic recovery?</span></div>
+      <h4 style="margin-top:0.8rem;color:#e0d0f8">Diffusion</h4>
+      <p>US as early anchor. Ideas travel via teacher education institutions and administrative reform networks across UK, Canada, Australia, and NZ. Stream B (efficiency) diffuses more easily because it aligns with bureaucratic administration. Stream A (experience) is locally fragile, dependent on professional autonomy.</p>`
+    },
+    insight: "From the beginning, experience and efficiency coexist in tension — and neither resolves the other. The choice of which stream to foreground is always a political and ethical act, not a technical one.",
+    professions: [
+      { name: "Health", text: "Early nursing and medical education debates about practical training vs scientific knowledge echo Dewey vs Bobbitt directly." },
+      { name: "Law", text: "Case method (Langdell, 1870s) embeds experiential inquiry in professional formation — a Deweyan logic that persists." },
+      { name: "Corporate", text: "Scientific management transfers directly from curriculum into workplace training and organizational efficiency models." },
+      { name: "Military", text: "Drill-based training as social efficiency; first tensions with adaptive, judgment-based formation begin to surface in WWI." }
+    ],
+    diffusion: [
+      { country: "US", type: "anchor", note: "Anchor" },
+      { country: "UK", type: "early" },
+      { country: "Canada", type: "mid" },
+      { country: "Australia", type: "mid" },
+      { country: "NZ", type: "mid" },
+      { country: "Ireland", type: "mid" }
+    ]
+  },
+
+  2: {
+    date: "1940–1965",
+    num: "02",
+    title: "Objectives, Planning & Reconstruction",
+    subtitle: "Curriculum acquires a common technical language — and an ideology it doesn't fully acknowledge",
+    badge: "The Tyler Turn",
+    badgeStyle: "background:rgba(32,84,84,0.5);color:#7DEAFB;border:1px solid rgba(125,234,251,0.4);",
+    logic: {
+      label: "Curriculum Logic",
+      content: `<h4>The Tyler Rationale: a portable design technology</h4>
+      <p>Ralph Tyler's <em>Basic Principles of Curriculum and Instruction</em> (1949) proposes four questions that become curriculum's common grammar: What educational purposes should the school seek to attain? What educational experiences can be provided that are likely to attain these purposes? How can these educational experiences be effectively organized? How can we determine whether these purposes are being attained?</p>
+      <p>This appears neutral and technical. It is not. It encodes particular assumptions: that purposes precede experiences, that evaluation follows instruction, and that curriculum is something designed by experts and delivered to students. But its apparent neutrality is precisely what makes it travel so well.</p>
+      <p>This era creates the infrastructure — alignment logic, objectives language, evaluation cycles — that later enables standards, outcomes, and accountability regimes, often in ways Tyler did not intend.</p>`
+    },
+    theorists: {
+      label: "Signature Theorist",
+      content: `<span class="theorist-pill">Ralph Tyler</span>
+      <p>Tyler's rationale becomes the dominant grammar of curriculum design across all anglophone systems, reproduced in teacher education, curriculum guides, and professional training frameworks for decades. It is still visible in contemporary competency frameworks, learning outcome statements, and program evaluation models used across health, law, government, and corporate education.</p>
+      <h4 style="margin-top:0.8rem">Critical reading</h4>
+      <p>Later scholars — particularly Kliebard (1970), Apple (1979), and Pinar — critique the Tyler rationale for treating curriculum as a technical design problem, suppressing questions about whose purposes count and what kinds of knowledge matter. The rationale's apparent neutrality, they argue, masks a particular vision of the educated person aligned with social reproduction rather than transformation.</p>`
+    },
+    events: {
+      label: "Key Drivers & Diffusion",
+      content: `<div class="event-item"><span class="event-bullet">◆</span><span>WWII and postwar reconstruction create urgent need for a systematic, credible approach to curriculum planning at scale</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Rapid expansion of secondary schooling across all anglophone systems requires curriculum frameworks that can be administered consistently</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Rise of educational psychology and evaluation science lends authority to objectives-based approaches</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Growth of Bloom's Taxonomy (1956) extends the objectives framework into classroom practice</span></div>
+      <h4 style="margin-top:0.8rem;color:#e0d0f8">Diffusion</h4>
+      <p>Tyler's rationale becomes a shared grammar across all anglophone systems through teacher education programs and curriculum development guides. Its language ("learning objectives," "alignment," "evaluation") is so embedded in professional education that it is rarely recognized as a particular theoretical position at all.</p>`
+    },
+    insight: "The Tyler rationale is not simply a curriculum planning tool — it is an ideology of curriculum that makes governance, measurement, and accountability seem like natural outcomes of good design. Recognizing this is the first step to seeing its limits.",
+    professions: [
+      { name: "Health", text: "Competency-based medical education (later formalized by Bloom, then CBME) applies the objectives-evaluation logic directly to clinical training." },
+      { name: "Government", text: "Performance management and program logic models in public administration are direct descendants of the Tyler rationale." },
+      { name: "Corporate", text: "Instructional design as a profession formalizes around the objectives-experience-evaluation cycle (ADDIE model, 1970s)." },
+      { name: "Higher Ed", text: "Course outline conventions — learning outcomes, assessment alignment — replicate the Tyler rationale in every syllabus." }
+    ],
+    diffusion: [
+      { country: "US", type: "anchor", note: "Anchor" },
+      { country: "UK", type: "early" },
+      { country: "Canada", type: "early" },
+      { country: "Australia", type: "early" },
+      { country: "NZ", type: "early" },
+      { country: "Ireland", type: "mid" }
+    ]
+  },
+
+  3: {
+    date: "1966–1979",
+    num: "03",
+    title: "Knowledge, Inquiry & Disciplinary Reform",
+    subtitle: "Curriculum swings toward knowledge — but not traditionalism",
+    badge: "New Curricula",
+    badgeStyle: "background:rgba(60,40,100,0.5);color:var(--orchid-lt);border:1px solid rgba(143,85,224,0.4);",
+    logic: {
+      label: "Curriculum Logic",
+      content: `<h4>Structure of the disciplines + deliberation</h4>
+      <p>Cold War anxiety — crystallized by Sputnik (1957) — triggers a reorientation toward disciplinary knowledge. Jerome Bruner argues that every discipline has a fundamental structure that can be taught at any level if approached through genuine inquiry. This is not a return to rote knowledge: it is a claim that the structure of knowledge, not a list of facts, should organize curriculum.</p>
+      <p>Joseph Schwab's concept of curriculum deliberation offers a different challenge to the Tyler rationale: curriculum decisions cannot be derived from theory alone. They require practical judgment, made by teachers, students, and communities working together with the specifics of their context.</p>
+      <p>This wave strengthens curriculum theory but weakens governance coherence — making it vulnerable to the next, more powerful shift.</p>`
+    },
+    theorists: {
+      label: "Signature Theorists",
+      content: `<span class="theorist-pill">Jerome Bruner</span>
+      <span class="theorist-pill">Joseph Schwab</span>
+      <span class="theorist-pill">Basil Bernstein (emerging)</span>
+      <p>Bruner's <em>The Process of Education</em> (1960) becomes a touchstone for curriculum reform in science, mathematics, and humanities. His spiral curriculum concept — revisiting ideas at increasing levels of complexity — influences curriculum design across professions including medical education and professional development.</p>
+      <p>Schwab's "The Practical" papers (1969–1983) argue that curriculum theory has become too academic and removed from classroom reality. His model of curriculum deliberation — involving teacher, student, subject matter, and milieu — anticipates later collaborative and practitioner-inquiry traditions.</p>
+      <p>Bernstein's work on classification and framing (from the late 1960s) begins to give sociologists tools to analyze how knowledge is selected, organized, and distributed in curriculum — a foundation for later critical analysis of standards and accountability.</p>`
+    },
+    events: {
+      label: "Key Drivers & Diffusion",
+      content: `<div class="event-item"><span class="event-bullet">◆</span><span>Cold War and Sputnik (1957) create political pressure to strengthen disciplinary rigor, especially in science and mathematics</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Woods Hole Conference (1959) and the resulting curriculum projects (SMSG, BSCS, Nuffield) mobilize university scholars into curriculum reform</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Expansion of higher education opens new populations to disciplinary knowledge, intensifying questions about who has access to what</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>New sociology of knowledge challenges assumptions about what counts as legitimate curriculum content</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Cost, complexity, and political impatience with "progressive" experiments interrupt this wave in the late 1970s</span></div>
+      <h4 style="margin-top:0.8rem;color:#e0d0f8">Diffusion</h4>
+      <p>Anchors in US and UK curriculum projects; diffuses through Commonwealth professional networks, subject associations, and university-linked curriculum initiatives. Strong presence in science, math, and humanities reform across Canada, Australia, and NZ.</p>`
+    },
+    insight: "This wave produces curriculum theory as a serious field of scholarship — but the complexity and cost of disciplinary reform make it politically vulnerable. When accountability logic arrives in the 1980s, it sweeps away much of what this era built.",
+    professions: [
+      { name: "Health", text: "Problem-based learning (McMaster, 1969) applies Bruner's inquiry logic to medical education — one of the most influential curriculum reforms in health professional education." },
+      { name: "Law", text: "Socratic case method debate intensifies; clinical legal education begins to emerge as an inquiry-based alternative." },
+      { name: "Military", text: "After Vietnam, adaptive leadership and judgment-based training begins to challenge doctrine-only approaches." },
+      { name: "Higher Ed", text: "Interdisciplinary programs and general education curricula expand, informed by the disciplinary structure debates." }
+    ],
+    diffusion: [
+      { country: "US", type: "anchor", note: "Anchor" },
+      { country: "UK", type: "anchor", note: "Co-anchor" },
+      { country: "Canada", type: "early" },
+      { country: "Australia", type: "mid" },
+      { country: "NZ", type: "mid" },
+      { country: "Ireland", type: "mid" }
+    ]
+  },
+
+  4: {
+    date: "1980–1999",
+    num: "04",
+    title: "Standards, Accountability & Central Control",
+    subtitle: "The single most consequential turn for contemporary professional education",
+    badge: "The Great Turn",
+    badgeStyle: "background:rgba(120,30,30,0.5);color:#ffaaaa;border:1px solid rgba(200,80,80,0.4);",
+    logic: {
+      label: "Curriculum Logic",
+      content: `<h4>Curriculum becomes a governance problem</h4>
+      <p>This is the era's fundamental shift: curriculum stops being primarily a pedagogical design problem and becomes a governance problem. The question is no longer "what should students learn and how?" but "how do we know learning is happening, and how do we hold systems accountable for it?"</p>
+      <p>England's Education Reform Act (1988) creates a statutory National Curriculum with attainment targets and national testing — the most significant centralizing move in any anglophone curriculum system. It provides proof of concept for other systems.</p>
+      <p>From this point on, assessment regimes do more curriculum work than curriculum documents. What gets tested becomes what gets taught, regardless of what frameworks say. This pattern applies across sectors: in health accreditation, legal licensing, government performance management, and corporate compliance training.</p>`
+    },
+    theorists: {
+      label: "Critical Theorists (Analysing the Turn)",
+      content: `<span class="theorist-pill">Michael Apple</span>
+      <span class="theorist-pill">Stephen Ball</span>
+      <span class="theorist-pill">Basil Bernstein</span>
+      <p>These theorists do not cause the shift — they provide the intellectual tools to analyse it.</p>
+      <p><strong style="color:#e0d0f8">Apple</strong> (<em>Ideology and Curriculum</em>, 1979; <em>Official Knowledge</em>, 1993) examines how standards encode particular cultural and political interests while appearing neutral. His concept of "official knowledge" asks whose knowledge gets standardized and why.</p>
+      <p><strong style="color:#e0d0f8">Ball</strong> (<em>The Education Debate</em>; <em>Education Policy and Social Class</em>) develops the concept of "performativity" — the way in which performance metrics begin to replace professional judgment and authentic values. Relevant directly to the experience of educators and professionals in accountability-heavy environments.</p>
+      <p><strong style="color:#e0d0f8">Bernstein</strong> (<em>Pedagogy, Symbolic Control and Identity</em>, 2000) provides tools for analysing classification (what counts as separate knowledge domains) and framing (who controls the selection and pacing of knowledge) in curriculum and assessment.</p>`
+    },
+    events: {
+      label: "Key Drivers & Diffusion",
+      content: `<div class="event-item"><span class="event-bullet">◆</span><span>England's Education Reform Act (1988): statutory National Curriculum + SATs — a canonical anchor event for centralization</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Neoliberal public management (Thatcher, Reagan) treats public services as markets to be regulated through performance metrics</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>A Nation at Risk (US, 1983) frames curriculum as an economic and national security issue — accelerating standards movement</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Fiscal restraint and accountability movements create political appetite for measurable outcomes</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Rise of PISA and international comparison (emerging end of era) provides external pressure for reform</span></div>
+      <h4 style="margin-top:0.8rem;color:#e0d0f8">Diffusion</h4>
+      <p>England 1988 as anchor → US standards/testing movements (Goals 2000, No Child Left Behind in preparation) → Canadian provincial standards and testing expansions → Australia and NZ accountability infrastructures. Even where curriculum remains formally decentralized (Canada, US), the governed curriculum tightens through assessment.</p>`
+    },
+    insight: "After this era, assessment regimes do more curriculum work than curriculum documents. The most important curriculum decisions — in schools, hospitals, law firms, and government agencies — are now made by those who design the measurement systems, not those who design the learning.",
+    professions: [
+      { name: "Health", text: "Competency-based medical education (CBME) formalizes outcomes-based accountability in clinical training. CanMEDS (1996, Canada) becomes a canonical example." },
+      { name: "Law", text: "Bar admissions, accreditation requirements, and law school rankings create accountability infrastructure that shapes curriculum regardless of faculty intent." },
+      { name: "Government", text: "New Public Management introduces performance indicators, program evaluation, and outcome metrics that reshape training and professional formation." },
+      { name: "Corporate", text: "L&D professionalization (ASTD/ATD standards) mirrors the accountability logic: training is justified by demonstrable ROI, not formation." }
+    ],
+    diffusion: [
+      { country: "UK", type: "anchor", note: "Anchor 1988" },
+      { country: "US", type: "anchor", note: "Co-anchor" },
+      { country: "Canada", type: "early" },
+      { country: "Australia", type: "early" },
+      { country: "NZ", type: "early" },
+      { country: "Ireland", type: "mid" }
+    ]
+  },
+
+  5: {
+    date: "2000–2009",
+    num: "05",
+    title: "Outcomes, Competencies & Global Comparison",
+    subtitle: "Competencies emerge as a pressure-release valve — but rarely dismantle accountability",
+    badge: "Knowledge Economy",
+    badgeStyle: "background:rgba(50,70,50,0.5);color:#b9f876;border:1px solid rgba(185,248,118,0.3);",
+    logic: {
+      label: "Curriculum Logic",
+      content: `<h4>Transferable competencies for an uncertain future</h4>
+      <p>The competencies turn responds to two pressures simultaneously: the perceived failure of standards-based curriculum to develop genuinely adaptable, creative professionals; and the demands of a "knowledge economy" that values flexibility, communication, and lifelong learning alongside technical expertise.</p>
+      <p>Competency frameworks attempt to name what capable professionals <em>do</em> rather than just what they <em>know</em>. They are rhetorically appealing because they emphasize adaptability, collaboration, and critical thinking — values that feel more humane than high-stakes testing.</p>
+      <p>But competencies rarely dismantle accountability structures. They coexist uneasily with standards regimes, sometimes layered on top of them without replacing the assessment logic underneath. The result is often increased curriculum complexity without increased professional autonomy.</p>`
+    },
+    theorists: {
+      label: "Theoretical Debates",
+      content: `<span class="theorist-pill">Michael Young (Knowledge)</span>
+      <span class="theorist-pill">Gert Biesta (Purpose)</span>
+      <span class="theorist-pill">OECD DeSeCo Framework</span>
+      <p><strong style="color:#e0d0f8">Young</strong> (<em>Bringing Knowledge Back In</em>, 2008) argues that the competencies turn has inadvertently weakened curriculum's commitment to powerful knowledge — the disciplinary concepts that give students access to understandings unavailable in everyday experience. This debate is live across professional education: does capability-based training produce genuinely expert professionals, or efficiently credentialed ones?</p>
+      <p><strong style="color:#e0d0f8">Biesta</strong> (<em>Good Education in an Age of Measurement</em>, 2010) distinguishes three functions of education — qualification, socialization, and subjectification — and argues that measurement cultures systematically privilege the first at the expense of the other two. Deeply relevant to understanding curriculum in health, social work, legal, and public service education.</p>
+      <p>The OECD's <strong style="color:#e0d0f8">DeSeCo framework</strong> (2003) — defining key competencies as using tools interactively, interacting in heterogeneous groups, and acting autonomously — shapes curriculum policy discourse globally, travelling through international policy networks regardless of local research evidence.</p>`
+    },
+    events: {
+      label: "Key Drivers & Diffusion",
+      content: `<div class="event-item"><span class="event-bullet">◆</span><span>PISA first results (2001) intensify international comparison pressure and curriculum reform urgency across all anglophone systems</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Knowledge economy discourse (driven by OECD, World Bank) frames curriculum reform as economic strategy</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>New Zealand Curriculum (2007) with its five "Key Competencies" provides an influential policy model</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Early digitalization creates new uncertainty about what professional skills will remain relevant</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>No Child Left Behind (US, 2001) simultaneously intensifies testing accountability — the contradiction between competencies and accountability peaks in this era</span></div>
+      <h4 style="margin-top:0.8rem;color:#e0d0f8">Diffusion</h4>
+      <p>Competency language travels rapidly through OECD networks and policy borrowing. NZ provides an early curriculum anchor. Australia, UK, and Canada adopt competency frameworks often layered alongside, rather than replacing, accountability regimes. Landing pattern varies significantly by governance structure.</p>`
+    },
+    insight: "The competencies turn reveals a recurring pattern: curriculum innovations that lack their own assessment logic are eventually absorbed by the existing accountability infrastructure. Competencies become one more thing to measure, not an alternative to measurement.",
+    professions: [
+      { name: "Health", text: "CanMEDS 2005 framework expands competency domains for medicine; nursing and allied health follow with similar frameworks across the Commonwealth." },
+      { name: "Law", text: "Competency frameworks for lawyers (Law Society of England and Wales; Federation of Law Societies of Canada) attempt to define professional capacity beyond technical knowledge." },
+      { name: "Government", text: "Public service competency frameworks proliferate across Canada (Public Service Commission), UK (Civil Service Competency Framework), and Australia (APS)." },
+      { name: "Corporate", text: "Talent management and leadership competency frameworks become standard HR infrastructure; development programs align to competency profiles." }
+    ],
+    diffusion: [
+      { country: "NZ", type: "anchor", note: "Anchor (NZC 2007)" },
+      { country: "Australia", type: "early" },
+      { country: "UK", type: "early" },
+      { country: "Canada", type: "mid" },
+      { country: "US", type: "mid" },
+      { country: "Ireland", type: "mid" }
+    ]
+  },
+
+  6: {
+    date: "2010–2019",
+    num: "06",
+    title: "National Coherence, Equity & Digital Turn",
+    subtitle: "Curriculum becomes a symbolic site of cultural politics, not just pedagogy",
+    badge: "Equity Pivot",
+    badgeStyle: "background:rgba(50,50,90,0.5);color:var(--orchid-lt);border:1px solid rgba(143,85,224,0.4);",
+    logic: {
+      label: "Curriculum Logic",
+      content: `<h4>Coherence, equity, and the digital turn converge</h4>
+      <p>This era is characterized by three simultaneous and sometimes contradictory pressures. First, moves toward national curriculum coherence (most visibly in Australia's national curriculum from 2010) frame standardization as an equity tool — portability across states and territories ensures that students are not disadvantaged by geography. Second, equity discourse deepens from access (who gets in) to recognition (whose knowledge counts) to epistemology (what kinds of knowing are legitimate). Third, digital infrastructure becomes a curriculum governance mechanism, not just a delivery tool.</p>
+      <p>Indigenous and decolonizing curriculum revisions gain political visibility in this era across all anglophone systems — though unevenly, often contested, and subject to reversal when governments change. These are not peripheral: they represent the most fundamental challenge to the inherited curriculum canon since the progressive era.</p>`
+    },
+    theorists: {
+      label: "Key Scholarly Threads",
+      content: `<span class="theorist-pill">Django Paris (Culturally Sustaining Pedagogy)</span>
+      <span class="theorist-pill">Linda Tuhiwai Smith (Decolonizing)</span>
+      <span class="theorist-pill">Roger Slee (Inclusive Education)</span>
+      <p><strong style="color:#e0d0f8">Paris</strong> (2012) extends culturally relevant pedagogy to argue that curriculum must not only respond to students' cultural backgrounds but actively sustain them — a significant shift from tolerance to affirmation to active reproduction of linguistic and cultural diversity.</p>
+      <p><strong style="color:#e0d0f8">Tuhiwai Smith</strong> (<em>Decolonizing Methodologies</em>, 1999, renewed influence in this era) provides the intellectual framework for challenging whose research, whose knowledge, and whose curriculum frameworks are treated as legitimate. Deeply influential in curriculum reform processes in NZ, Australia, and Canada (post-Truth and Reconciliation Commission).</p>
+      <p><strong style="color:#e0d0f8">Slee</strong> (<em>Inclusive Education Isn't Dead, It Just Smells Funny</em>, 2018) argues that inclusion has been assimilated by accountability logic — turned into a compliance metric rather than a genuine transformation of how curriculum positions learners.</p>`
+    },
+    events: {
+      label: "Key Drivers & Diffusion",
+      content: `<div class="event-item"><span class="event-bullet">◆</span><span>Australia's national curriculum: ACARA established 2008; first curriculum materials released from 2010 — federal-negotiated model contrasts with England's top-down approach</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Canada's Truth and Reconciliation Commission (2008–2015) and its 94 Calls to Action directly implicate curriculum — Indigenous content, residential school history, treaty education become curriculum obligations</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Common Core State Standards (US, 2010) attempts national coherence through state adoption — politically explosive, later contested and partially reversed</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Learning management system infrastructure matures; online and blended learning move from experimental to mainstream across professional education</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Social movements (Black Lives Matter emerging 2013; #MeToo 2017) intensify public debate about curriculum content, especially in history and civic education</span></div>
+      <h4 style="margin-top:0.8rem;color:#e0d0f8">Diffusion</h4>
+      <p>Policy borrowing intensifies; national curricula are framed as equity tools across systems. Decolonizing and culturally sustaining frameworks travel through academic networks and are taken up unevenly in official policy — often faster in community-facing contexts than in formal curriculum documents.</p>`
+    },
+    insight: "When curriculum becomes a site of cultural politics rather than just pedagogy, it gains visibility and stakes that earlier eras rarely had. This is both an opportunity and a vulnerability: curriculum reform that challenges dominant knowledge is more powerful and more politically contested than ever.",
+    professions: [
+      { name: "Health", text: "Cultural safety requirements embedded in health professional education standards across Canada, Australia, and NZ. Indigenous health curriculum becomes an accreditation issue." },
+      { name: "Law", text: "Indigenous law and UNDRIP enter law school curricula; Truth and Reconciliation Calls to Action implicate legal education directly." },
+      { name: "Government", text: "Reconciliation action plans and equity, diversity and inclusion (EDI) requirements reshape public service professional development curriculum." },
+      { name: "Corporate", text: "Diversity, equity, and inclusion training becomes mandatory in many organizations — with ongoing debates about effectiveness and depth vs compliance-only approaches." }
+    ],
+    diffusion: [
+      { country: "Australia", type: "anchor", note: "Anchor (ACARA)" },
+      { country: "Canada", type: "anchor", note: "TRC Anchor" },
+      { country: "NZ", type: "early" },
+      { country: "UK", type: "mid" },
+      { country: "US", type: "mid", note: "Contested" },
+      { country: "Ireland", type: "mid" }
+    ]
+  },
+
+  7: {
+    date: "2020–Present",
+    num: "07",
+    title: "Wellbeing, Equity, Data & AI Governance",
+    subtitle: "Not a new wave so much as a compression of all prior tensions",
+    badge: "Adaptive Infrastructure",
+    badgeStyle: "background:rgba(240,167,87,0.2);color:var(--tiger);border:1px solid rgba(240,167,87,0.5);",
+    logic: {
+      label: "Curriculum Logic",
+      content: `<h4>Curriculum as adaptive infrastructure for uncertainty</h4>
+      <p>The COVID-19 pandemic accelerates the datafication of education (every interaction in an LMS is a data point), exposes the equity fissures in every curriculum system simultaneously, and makes wellbeing a curriculum priority by necessity rather than choice.</p>
+      <p>Generative AI (2022–) represents the most significant curriculum disruption since the printing press: it challenges assumptions about what knowledge it is worth teaching, what constitutes authentic assessment, and what human judgment brings to learning that automated systems cannot replicate. These are not future problems — they are present curriculum design problems.</p>
+      <p>Unlike prior eras, there is no single anchor country. Change happens everywhere at once, mediated by local politics. This is global simultaneity rather than linear borrowing. The decisive variable is now the quality and ethics of local curriculum leadership, not the direction of international diffusion.</p>`
+    },
+    theorists: {
+      label: "Emerging Scholarly Threads",
+      content: `<span class="theorist-pill">Critical Data Studies</span>
+      <span class="theorist-pill">Futures Literacy (UNESCO)</span>
+      <span class="theorist-pill">Decolonizing / Equity Scholarship</span>
+      <p><strong style="color:#e0d0f8">Critical data studies</strong> (boyd & Crawford, 2012; Bhatt & de Roock, 2020) provides tools for analysing how data collection, algorithmic sorting, and platform governance shape curriculum — whose learning is made visible, whose is rendered opaque, and who benefits from the resulting knowledge.</p>
+      <p><strong style="color:#e0d0f8">Futures literacy</strong> (Miller, UNESCO) argues that education must develop not just content knowledge or competencies but the capacity to use the future as a resource — to anticipate, imagine, and act in genuinely uncertain conditions. Relevant to professional education across fields facing rapid technological and social change.</p>
+      <p><strong style="color:#e0d0f8">AI and curriculum</strong> is an emerging field: scholars like Selwyn, Knox, and Williamson examine how algorithmic systems are becoming curriculum actors — shaping what is taught, how it is assessed, and who is seen as a capable learner. The ethics of this shift are unresolved.</p>`
+    },
+    events: {
+      label: "Key Drivers & Present Conditions",
+      content: `<div class="event-item"><span class="event-bullet">◆</span><span>COVID-19 pandemic (2020): mass pivot to online learning accelerates LMS adoption, exposes equity gaps, and centres wellbeing as a curriculum concern across all sectors</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Generative AI (ChatGPT, 2022; rapid proliferation 2023–present): fundamentally challenges assessment design, questions about what is worth knowing, and the role of human judgment in learning</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Intensified polarization over curriculum content (critical race theory debates, US; disputed history curricula in multiple countries) — curriculum as a site of culture war</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Climate crisis enters curriculum as both content (sustainability education) and pedagogical orientation (futures literacy, place-based, intergenerational justice)</span></div>
+      <div class="event-item"><span class="event-bullet">◆</span><span>Platform governance: LMS analytics, algorithmic content recommendations, and AI tutors become curriculum actors, not just delivery tools</span></div>
+      <h4 style="margin-top:0.8rem;color:#e0d0f8">Diffusion: a new pattern</h4>
+      <p>Global simultaneity rather than linear borrowing. Local political mediation becomes decisive. The prior diffusion logic — a reform anchors in one system and travels — no longer captures how change is happening. Curriculum leaders must navigate global pressures and local resistance simultaneously, without the guidance of clear exemplar systems.</p>`
+    },
+    insight: "This era compresses all prior tensions simultaneously. Every curriculum leader now needs to navigate: equity and decolonization demands; AI disruption of assessment and knowledge; wellbeing as a structural curriculum condition; datafication of learning; and local political contestation — all at once, without a clear exemplar system to follow.",
+    professions: [
+      { name: "Health", text: "Post-pandemic curriculum reform addresses wellbeing of both practitioners and patients; AI in diagnosis and treatment planning creates new curriculum questions about clinical judgment." },
+      { name: "Law", text: "Generative AI in legal practice (contract drafting, research) requires rapid curriculum response; access to justice and equity in legal education gain renewed urgency." },
+      { name: "Government", text: "AI governance, data ethics, and digital public service become urgent curriculum priorities in public administration programs. Trust and democratic accountability are curriculum problems." },
+      { name: "Corporate", text: "AI literacy, psychological safety, and futures-oriented capability development are the frontier of organizational learning. Traditional training ROI logic struggles to account for uncertainty." }
+    ],
+    diffusion: [
+      { country: "Global", type: "anchor", note: "Simultaneous" },
+      { country: "UK", type: "renewed" },
+      { country: "Canada", type: "renewed" },
+      { country: "Australia", type: "renewed" },
+      { country: "NZ", type: "renewed" },
+      { country: "Ireland", type: "renewed" }
+    ]
+  }
+};
+
+let activeEra = null;
+
+function toggleEra(num) {
+  const panel = document.getElementById('detailPanel');
+  const cards = document.querySelectorAll('.era-card');
+
+  if (activeEra === num) {
+    // Close
+    panel.classList.remove('visible');
+    cards.forEach(c => c.classList.remove('active'));
+    activeEra = null;
+    return;
+  }
+
+  activeEra = num;
+  cards.forEach(c => c.classList.remove('active'));
+  document.querySelector(`[data-era="${num}"]`).classList.add('active');
+
+  const era = ERAS[num];
+
+  const professionHTML = era.professions.map(p => `
+    <div class="profession-item">
+      <p class="profession-item-name">${p.name}</p>
+      <p class="profession-item-text">${p.text}</p>
+    </div>
+  `).join('');
+
+  const diffusionHTML = era.diffusion.map(d => `
+    <span class="diff-country diff-${d.type}">${d.country}${d.note ? ' — ' + d.note : ''}</span>
+  `).join('');
+
+  panel.innerHTML = `
+    <div class="panel-header">
+      <div class="panel-era-num">${era.num}</div>
+      <div class="panel-title-block">
+        <p class="panel-era-date">${era.date}</p>
+        <h2 class="panel-era-title">${era.title}</h2>
+        <p class="panel-era-subtitle">${era.subtitle}</p>
+        <span class="panel-badge" style="${era.badgeStyle}">${era.badge}</span>
+      </div>
+      <button class="close-btn" onclick="toggleEra(${num})">✕ Close</button>
+    </div>
+
+    <div class="panel-body">
+      <div class="panel-col">
+        <p class="panel-col-label">${era.logic.label}</p>
+        ${era.logic.content}
+      </div>
+      <div class="panel-col">
+        <p class="panel-col-label">${era.theorists.label}</p>
+        ${era.theorists.content}
+      </div>
+      <div class="panel-col">
+        <p class="panel-col-label">${era.events.label}</p>
+        ${era.events.content}
+      </div>
+    </div>
+
+    <div class="strategic-insight">
+      <p class="strategic-insight-label">◆ Strategic Insight</p>
+      <p>${era.insight}</p>
+    </div>
+
+    <div class="profession-row">
+      <p class="profession-row-label">Across your profession — how this era surfaces outside school settings</p>
+      <div class="profession-grid">
+        ${professionHTML}
+      </div>
+    </div>
+
+    <div class="diffusion-band">
+      <span class="diff-label">Diffusion pattern</span>
+      ${diffusionHTML}
+      <div class="diff-legend">
+        <span class="diff-leg-item"><span class="diff-leg-swatch" style="background:var(--orchid)"></span>Anchor</span>
+        <span class="diff-leg-item"><span class="diff-leg-swatch" style="background:rgba(143,85,224,0.35)"></span>Early</span>
+        <span class="diff-leg-item"><span class="diff-leg-swatch" style="background:rgba(32,20,54,0.8);border:1px solid rgba(143,85,224,0.4)"></span>Mid</span>
+        <span class="diff-leg-item"><span class="diff-leg-swatch" style="background:rgba(125,234,251,0.2)"></span>Renewed</span>
+      </div>
+    </div>
+  `;
+
+  panel.classList.add('visible');
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+</script>
+</body>
+</html>
